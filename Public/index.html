@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Finder</title>
+<meta name="description" content="Find, verify and book singers, dancers, players and makers in your neighbourhood. Join seminars online or in person.">
+<style>
+:root{--teal:#0B3D3A;--teal2:#0F766E;--mint:#D7EEEA;--saffron:#F2A93B;--cream:#FAF7F2;--ink:#1F2A2E;--grey:#4B5A5E;--line:#E7E0D4;--amber:#FCEFD2;--red:#B42318}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif;line-height:1.5}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0;line-height:1.15}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:24px;border:0;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--saffron);color:var(--teal);box-shadow:0 6px 16px rgba(242,169,59,.35)}
+.btn.dark{background:var(--teal);color:#fff}
+.btn.ghost{background:#fff;border:1px solid #D9D0C0}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--saffron);text-decoration:none;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:10px 12px;border-radius:20px;text-decoration:none;font-size:14px;font-weight:600;color:#D7EEEA}
+nav a:hover{background:#14524E}
+.hero{background:var(--teal);color:#fff;position:relative;overflow:hidden;padding:64px 0 96px}
+.hero:before{content:"";position:absolute;right:-100px;top:-100px;width:380px;height:380px;border-radius:50%;background:#14524E}
+.hero:after{content:"";position:absolute;right:120px;top:120px;width:110px;height:110px;border-radius:50%;background:var(--saffron)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,6vw,60px);max-width:640px}
+.hero p{font-size:18px;color:var(--mint);max-width:520px}
+.search{display:flex;gap:8px;background:#fff;border-radius:32px;padding:8px;max-width:640px;margin-top:24px;flex-wrap:wrap;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.search input,.search select{flex:1;min-width:140px;min-height:44px;border:0;outline:0;background:transparent;padding:0 14px;color:var(--ink)}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font:700 28px "Space Grotesk",sans-serif;color:var(--saffron)}
+.stats span{font-size:13px;color:var(--mint)}
+section{padding:64px 0}
+section h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.sub{color:var(--grey);margin:0 0 24px;max-width:620px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #D9D0C0;background:#fff;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 14px rgba(11,61,58,.06)}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--teal);display:flex;align-items:center;justify-content:center;font:700 20px "Space Grotesk",sans-serif}
+.row{display:flex;align-items:center;gap:12px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.b-id{background:var(--amber);color:#6B4A00}.b-ph{background:var(--line);color:#3A464A}.b-on{background:var(--mint);color:var(--teal)}.b-in{background:var(--amber);color:#6B4A00}
+.muted{color:var(--grey);font-size:14px}
+.empty{padding:20px;border:1px dashed #D9D0C0;border-radius:16px;color:var(--grey);background:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:#fff;border-radius:20px;padding:22px;border:1px solid var(--line)}
+.step i{font:700 14px "Space Grotesk";background:var(--teal);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;margin-bottom:10px}
+.band{background:var(--mint)}
+.dark-band{background:var(--teal);color:#fff}
+.dark-band .sub{color:var(--mint)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:600;color:var(--grey)}
+.field input,.field select,.field textarea{min-height:44px;padding:10px 14px;border:1px solid #D9D0C0;border-radius:14px;background:#fff;color:var(--ink)}
+.err{color:var(--red);font-size:13px;min-height:18px}
+.ok{background:#E6F4EA;border:1px solid #9CCFAE;color:#14532D;padding:14px;border-radius:14px}
+.warn{background:var(--amber);border-radius:14px;padding:12px 14px;font-size:14px;color:#5A4000}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:600}
+details p{margin:0 0 16px;color:var(--grey)}
+.modal{position:fixed;inset:0;background:rgba(11,61,58,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.sheet{background:var(--cream);border-radius:24px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:24px;position:relative}
+.sheet h3{font-size:24px;margin-bottom:12px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;cursor:pointer;font-size:20px}
+.fee{width:100%;border-collapse:collapse;margin:8px 0 14px}
+.fee td{padding:6px 0;border-bottom:1px solid var(--line)}
+.fee td:last-child{text-align:right}
+.fee tr.t td{font-weight:700;border:0;font-size:18px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:44px;height:44px;border-radius:22px;border:1px solid #D9D0C0;background:#fff;font-size:20px;cursor:pointer}
+.stars button{background:none;border:0;font-size:32px;cursor:pointer;min-width:44px;min-height:44px;color:#C9C0AE}
+.stars button.on{color:var(--saffron)}
+footer{background:var(--teal);color:var(--mint);padding:40px 0;font-size:14px}
+footer a{color:var(--saffron)}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:24px;z-index:99;display:none;max-width:90vw}
+.toast.show{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:760px){.two{grid-template-columns:1fr}nav{display:none}header.top .wrap{justify-content:space-between}.hero:after{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">&#9733; Talent Finder</a>
+  <nav aria-label="Main">
+    <a href="#talent">Find talent</a><a href="#seminars">Seminars</a><a href="#how">How it works</a><a href="#join">Share your talent</a><a href="#faq">FAQ</a><a href="#safety">Safety</a>
+  </nav>
+  <button class="btn pri" id="loginBtn" type="button">Sign in</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1>Every neighbourhood has talent.</h1>
+  <p>Find, verify and book singers, dancers, players and makers near you. Join seminars online or in person.</p>
+  <form class="search" id="heroSearch" role="search">
+    <input id="q" type="search" placeholder="Singer, tabla, carpenter, cricketer" aria-label="Search talent">
+    <select id="dist" aria-label="Distance"><option value="5">Within 5 km</option><option value="15" selected>Within 15 km</option><option value="50">Within 50 km</option></select>
+    <button class="btn pri" type="submit">Search</button>
+  </form>
+  <div class="stats"><div><b>6+</b><span>talents listed</span></div><div><b>5</b><span>seminars</span></div><div><b>5%</b><span>platform fee + GST</span></div></div>
+  
+</div></div>
+
+<section id="talent"><div class="wrap">
+  <h2>Find local talent</h2>
+  <p class="sub">Filter by category, then request a booking. Payment is held in escrow until the performance is done.</p>
+  <div class="chips" id="cats" role="group" aria-label="Category"></div>
+  <div class="grid" id="talentGrid" aria-live="polite"></div>
+</div></section>
+
+<section id="seminars" class="band"><div class="wrap">
+  <h2>Seminars and workshops</h2>
+  <p class="sub">Learn from local experts, online or in person. Register in one tap.</p>
+  <div class="chips" id="semFilter" role="group" aria-label="Seminar type"></div>
+  <div class="grid" id="semGrid" aria-live="polite"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Simple, safe and fair for talent and organisers.</p>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>Sign in with OTP</h3><p class="muted">Use your mobile number. No Aadhaar is ever required.</p></div>
+    <div class="step"><i>2</i><h3>Search nearby</h3><p class="muted">Filter by category and distance. See verification badges.</p></div>
+    <div class="step"><i>3</i><h3>Book with escrow</h3><p class="muted">Pay in app. Money is released after the event is confirmed.</p></div>
+    <div class="step"><i>4</i><h3>Rate and review</h3><p class="muted">Honest reviews from real bookings only.</p></div>
+  </div>
+</div></section>
+
+<section id="join" class="dark-band"><div class="wrap two">
+  <div>
+    <h2>Share your talent</h2>
+    <p class="sub">Create a free profile and get found by people in your district.</p>
+    <p class="sub">Under 18? A parent or guardian must give consent before your profile goes live.</p>
+  </div>
+  <form id="joinForm" class="sheet" style="max-width:none" novalidate>
+    <div class="field"><label for="jn">Full name</label><input id="jn" autocomplete="name"><span class="err" id="jnE"></span></div>
+    <div class="field"><label for="jd">District</label><input id="jd" placeholder="[YOUR DISTRICT]"></div>
+    <div class="field"><label for="jt">Talent</label><select id="jt"></select></div>
+    <div class="field"><label for="jr">Rate per hour (₹)</label><input id="jr" type="number" min="0" inputmode="numeric" placeholder="1000"><span class="err" id="jrE"></span></div>
+    <div class="field"><label for="ja">Age group</label><select id="ja"><option value="adult">18 or above</option><option value="minor">Under 18</option></select></div>
+    <div class="field" id="gWrap" hidden><label for="jg">Parent / guardian mobile</label><input id="jg" inputmode="numeric" maxlength="10"><span class="err" id="jgE"></span></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;font-size:14px"><input type="checkbox" id="jc" style="width:22px;height:22px;margin-top:2px"><span>I agree to the privacy notice and consent to my data being processed to provide this service. I can withdraw consent any time.</span></label>
+    <span class="err" id="jcE"></span>
+    <button class="btn dark" type="submit" style="width:100%">Create profile</button>
+    <div id="joinOk" class="ok" hidden style="margin-top:14px"></div>
+  </form>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <p class="sub">Short answers. Full notice is in the footer.</p>
+  <details><summary>Is it free?</summary><p>Profiles are free. A small platform fee plus GST applies to paid bookings.</p></details>
+  <details><summary>How is my money protected?</summary><p>Payments are held in escrow and released after the booking is completed, through an RBI-authorised payment partner.</p></details>
+  <details><summary>Do you need my Aadhaar?</summary><p>No. Mobile OTP is enough. Optional ID verification earns a badge.</p></details>
+  <details><summary>Can children use the app?</summary><p>Under-18s need verifiable consent from a parent or guardian, and child performers must follow child labour law rules.</p></details>
+  <details><summary>How do I delete my data?</summary><p>Use Settings, or write to the Grievance Officer below. Requests are handled within the time the law allows.</p></details>
+  <form id="waitForm" style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap" novalidate>
+    <label for="we" style="width:100%;font-weight:600">Get launch updates in your district</label>
+    <input id="we" type="email" placeholder="you@example.com" style="flex:1;min-width:220px;min-height:44px;padding:0 14px;border:1px solid #D9D0C0;border-radius:22px">
+    <button class="btn dark" type="submit">Join waitlist</button>
+    <span class="err" id="weE" style="width:100%"></span>
+  </form>
+</div></section>
+
+<section id="safety" class="band"><div class="wrap two">
+  <div>
+    <h2>Safety first</h2>
+    <p class="sub">Report anything that feels wrong. In an emergency, call the numbers on the right.</p>
+    <form id="repForm">
+      <div class="field"><label for="rt">What happened?</label><select id="rt"><option>Fake profile</option><option>Harassment</option><option>Payment problem</option><option>Child safety concern</option><option>Other</option></select></div>
+      <div class="field"><label for="rd">Details</label><textarea id="rd" rows="3"></textarea></div>
+      <button class="btn dark" type="submit">Submit report</button>
+      <div id="repOk" class="ok" hidden style="margin-top:12px"></div>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Helplines (India)</h3>
+    <p><a href="tel:112"><b>112</b></a> Emergency</p>
+    <p><a href="tel:1098"><b>1098</b></a> Childline</p>
+    <p><a href="tel:181"><b>181</b></a> Women helpline</p>
+    <p class="muted">Grievance Officer: [OFFICER NAME], grievance@[YOUR DOMAIN]</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap cols">
+  <div><b style="color:#fff">[COMPANY NAME]</b><br>Talent Finder. Sample design for demonstration.</div>
+  <div><a href="/privacy.html">Privacy notice</a><br><a href="/terms.html">Terms</a><br><a href="#safety">Report an issue</a></div>
+  <div>Complies with: DPDP Act 2023, IT Act and Intermediary Rules, Consumer Protection (E-Commerce) Rules. Replace placeholders and get legal review before launch.</div>
+</div></footer>
+
+<!-- Login modal -->
+<div class="modal" id="loginM" role="dialog" aria-modal="true" aria-labelledby="loginT">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <h3 id="loginT">Sign in</h3>
+    <div id="s1">
+      <div class="field"><label for="ph">Mobile number</label><input id="ph" inputmode="numeric" maxlength="10" placeholder="10 digit number"><span class="err" id="phE"></span></div>
+      <p class="muted">By continuing you agree to our privacy notice. We use your number only to sign you in.</p>
+      <button class="btn dark" id="sendOtp" type="button" style="width:100%">Send OTP</button>
+    </div>
+    <div id="s2" hidden>
+      <div class="field"><label for="otp">Enter 6 digit OTP</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="letter-spacing:.4em;font-size:22px"><span class="err" id="otpE"></span></div>
+      <p class="muted" id="demoNote" hidden>Test mode: the OTP is 123456.</p>
+      <button class="btn dark" id="verify" type="button" style="width:100%">Verify</button>
+    </div>
+    <div id="s3" hidden><div class="ok">You are signed in. <span id="who"></span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="logout" type="button">Sign out</button><button class="btn ghost" id="delAcct" type="button" style="color:#B42318">Delete my account</button></div></div>
+  </div>
+</div>
+
+<!-- Booking modal -->
+<div class="modal" id="bookM" role="dialog" aria-modal="true" aria-labelledby="bookT">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <h3 id="bookT">Book</h3>
+    <div id="bForm">
+      <div class="field"><label for="bd">Date</label><input id="bd" type="date"><span class="err" id="bdE"></span></div>
+      <div class="field"><label>Hours</label><div class="stepper"><button type="button" id="hm" aria-label="Fewer hours">&minus;</button><b id="hv">2</b><button type="button" id="hp" aria-label="More hours">+</button></div></div>
+      <table class="fee"><tbody>
+        <tr><td id="fl">Fee</td><td id="f1"></td></tr>
+        <tr><td>Platform fee (5%)</td><td id="f2"></td></tr>
+        <tr><td>GST on platform fee (18%)</td><td id="f3"></td></tr>
+        <tr class="t"><td>Total held in escrow</td><td id="f4"></td></tr>
+      </tbody></table>
+      <p class="warn">Money is released to the talent only after you confirm the event is done. Never pay outside the app.</p>
+      <label style="display:flex;gap:10px;margin:14px 0;font-size:14px"><input type="checkbox" id="bt" style="width:22px;height:22px">I accept the booking terms and cancellation policy.</label>
+      <span class="err" id="btE"></span>
+      <button class="btn pri" id="pay" type="button" style="width:100%">Request booking</button>
+    </div>
+    <div id="bDone" hidden></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var CATS=["All","Singer","Musician","Dancer","Maker","Sports"];
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var state={cat:"All",q:"",km:15,sem:"all",token:store.get("tf_token",null),phone:store.get("tf_phone",null),reg:{},talents:[],seminars:[],bk:null,hours:2,joinInfo:{}};
+function esc(s){var d=document.createElement("div");d.textContent=String(s==null?"":s);return d.innerHTML}
+function inr(n){return "₹"+(Math.round(n*100)/100)}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.className="toast show";clearTimeout(tt);tt=setTimeout(function(){t.className="toast"},3500)}
+function api(method,url,body){
+ var h={"Content-Type":"application/json"};if(state.token)h.Authorization="Bearer "+state.token;
+ return fetch(url,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
+  return r.json().catch(function(){return {}}).then(function(j){
+   if(r.status===401&&state.token){signOut(true)}
+   if(!r.ok){var e=new Error(j.error||"Something went wrong. Please try again.");e.status=r.status;throw e}
+   return j});
+ },function(){throw new Error("Cannot reach the server. Check your internet.")});
+}
+function signOut(expired){state.token=state.phone=null;state.reg={};store.set("tf_token",null);store.set("tf_phone",null);loginView();renderSem();if(expired)toast("Session expired. Please sign in again.")}
+
+function renderCats(){
+ $("cats").innerHTML=CATS.map(function(c){return '<button type="button" class="chip" aria-pressed="'+(state.cat===c)+'" data-cat="'+c+'">'+c+'</button>'}).join("");
+ $("jt").innerHTML=CATS.slice(1).map(function(c){return "<option>"+c+"</option>"}).join("");
+}
+function renderTalent(){
+ var q=state.q.toLowerCase();
+ var list=state.talents.filter(function(t){return (state.cat==="All"||t.category===state.cat)&&t.km<=state.km&&(!q||(t.name+" "+t.category+" "+t.tag+" "+t.district).toLowerCase().indexOf(q)>-1)});
+ $("talentGrid").innerHTML=list.length?list.map(function(t){
+  var b=t.verified==="id"?'<span class="badge b-id">ID VERIFIED</span>':'<span class="badge b-ph">PHONE VERIFIED</span>';
+  return '<article class="card"><div class="row"><div class="avatar" aria-hidden="true">'+esc(t.name.charAt(0))+'</div><div><b>'+esc(t.name)+'</b><div class="muted">'+esc(t.category)+' · '+esc(t.district)+' · '+t.km+' km</div></div></div>'+b+'<div class="muted">'+esc(t.tag)+'</div><div class="row" style="justify-content:space-between"><span><b>'+(t.rating?"★ "+t.rating:"New")+'</b> · '+inr(t.rate)+'/hr</span><button class="btn dark" type="button" data-book="'+t.id+'">Book</button></div></article>'}).join("")
+  :'<div class="empty">No talent found. Try another category or widen your distance.</div>';
+}
+function renderSem(){
+ var f=[["all","All"],["online","Online"],["in","In person"]];
+ $("semFilter").innerHTML=f.map(function(x){return '<button type="button" class="chip" aria-pressed="'+(state.sem===x[0])+'" data-sem="'+x[0]+'">'+x[1]+'</button>'}).join("");
+ var list=state.seminars.filter(function(s){return state.sem==="all"||s.mode===state.sem});
+ $("semGrid").innerHTML=list.length?list.map(function(s){
+  var r=!!state.reg[s.id],ji=state.joinInfo[s.id]||{};
+  var badge=s.mode==="online"?'<span class="badge b-on">ONLINE</span>':'<span class="badge b-in">IN PERSON</span>';
+  var extra=r?(ji.joinUrl?'<div class="ok">Registered. <a href="'+esc(ji.joinUrl)+'" target="_blank" rel="noopener">Open meeting link</a></div>':ji.venue?'<div class="ok">Registered. Venue: '+esc(ji.venue)+'</div>':'<div class="ok">Registered.</div>'):"";
+  return '<article class="card">'+badge+'<h3 style="font-size:20px">'+esc(s.title)+'</h3><div class="muted">'+esc(s.when)+' · by '+esc(s.host)+'</div><div class="muted">'+(s.price?inr(s.price)+' (GST extra)':'Free')+' · '+s.seatsLeft+' seats left</div>'+extra+'<button type="button" class="btn '+(r?"ghost":"dark")+'" data-reg="'+s.id+'">'+(r?"Cancel registration":"Register")+'</button></article>'}).join("")
+  :'<div class="empty">No seminars yet.</div>';
+}
+function loadPublic(){
+ api("GET","/api/talents").then(function(t){state.talents=t;renderTalent()}).catch(function(e){$("talentGrid").innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
+ api("GET","/api/seminars").then(function(s){state.seminars=s;renderSem()}).catch(function(e){$("semGrid").innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
+}
+function loadMe(){
+ if(!state.token)return;
+ api("GET","/api/me").then(function(m){state.reg={};m.seminars.forEach(function(i){state.reg[i]=true});renderSem()}).catch(function(){});
+}
+
+function open(id){$(id).classList.add("open");var f=$(id).querySelector("input,button.btn");f&&f.focus()}
+function closeAll(){[].forEach.call(document.querySelectorAll(".modal"),function(m){m.classList.remove("open")})}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+[].forEach.call(document.querySelectorAll(".modal"),function(m){m.addEventListener("click",function(e){if(e.target===m||e.target.hasAttribute("data-close"))closeAll()})});
+function busy(btn,on,label){btn.disabled=on;if(label)btn.textContent=on?"Please wait…":label}
+
+function loginView(){
+ $("s1").hidden=$("s2").hidden=$("s3").hidden=true;
+ if(state.token){$("s3").hidden=false;$("who").textContent="Mobile ending "+String(state.phone).slice(-4)+".";$("loginBtn").textContent="Account"}
+ else{$("s1").hidden=false;$("loginBtn").textContent="Sign in"}
+}
+function needLogin(msg){closeAll();loginView();open("loginM");if(msg)toast(msg)}
+$("loginBtn").onclick=function(){loginView();open("loginM")};
+$("sendOtp").onclick=function(){
+ var v=$("ph").value.replace(/\D/g,""),b=this;
+ if(!/^[6-9]\d{9}$/.test(v)){$("phE").textContent="Enter a valid 10 digit Indian mobile number.";return}
+ $("phE").textContent="";busy(b,true,"Send OTP");
+ api("POST","/api/otp/send",{phone:v}).then(function(r){$("s1").hidden=true;$("s2").hidden=false;$("otp").focus();$("demoNote").hidden=!r.demo;toast("OTP sent")}).catch(function(e){$("phE").textContent=e.message}).then(function(){busy(b,false,"Send OTP")});
+};
+$("verify").onclick=function(){
+ var b=this,v=$("ph").value.replace(/\D/g,"");
+ busy(b,true,"Verify");
+ api("POST","/api/otp/verify",{phone:v,code:$("otp").value}).then(function(r){
+  state.token=r.token;state.phone=r.phone;store.set("tf_token",r.token);store.set("tf_phone",r.phone);$("otpE").textContent="";$("otp").value="";loginView();loadMe();toast("Signed in");
+ }).catch(function(e){$("otpE").textContent=e.message}).then(function(){busy(b,false,"Verify")});
+};
+$("logout").onclick=function(){signOut();toast("Signed out")};
+$("delAcct").onclick=function(){
+ if(!confirm("Delete your account and all your data? This cannot be undone."))return;
+ api("DELETE","/api/me").then(function(){signOut();closeAll();toast("Your account and data were deleted")}).catch(function(e){toast(e.message)});
+};
+
+function feeCalc(){
+ var t=state.talents.filter(function(x){return x.id===state.bk})[0];if(!t)return;
+ var base=t.rate*state.hours,fee=base*0.05,gst=fee*0.18;
+ $("hv").textContent=state.hours;$("fl").textContent=inr(t.rate)+" × "+state.hours+" hr";
+ $("f1").textContent=inr(base);$("f2").textContent=inr(fee);$("f3").textContent=inr(gst);$("f4").textContent=inr(base+fee+gst);
+}
+$("hm").onclick=function(){if(state.hours>1){state.hours--;feeCalc()}};
+$("hp").onclick=function(){if(state.hours<10){state.hours++;feeCalc()}};
+$("pay").onclick=function(){
+ if(!state.token){needLogin("Sign in to book");return}
+ if(!$("bd").value){$("bdE").textContent="Choose a date.";return}
+ if($("bd").value<new Date().toISOString().slice(0,10)){$("bdE").textContent="Date cannot be in the past.";return}
+ $("bdE").textContent="";
+ if(!$("bt").checked){$("btE").textContent="Please accept the terms to continue.";return}
+ var b=this;busy(b,true,"Request booking");
+ api("POST","/api/bookings",{talentId:state.bk,date:$("bd").value,hours:state.hours}).then(function(r){
+  $("bForm").hidden=true;$("bDone").hidden=false;
+  $("bDone").innerHTML='<div class="ok"><b>Booking requested.</b><br>Reference '+esc(r.ref)+'. Total '+inr(r.total)+'. You will be asked to pay into escrow once the talent accepts.</div><button class="btn ghost" type="button" data-close style="margin-top:12px">Close</button>';
+ }).catch(function(e){$("btE").textContent=e.message}).then(function(){busy(b,false,"Request booking")});
+};
+
+$("ja").onchange=function(){$("gWrap").hidden=$("ja").value!=="minor"};
+$("joinForm").onsubmit=function(e){
+ e.preventDefault();var ok=true;
+ $("jnE").textContent=$("jrE").textContent=$("jgE").textContent=$("jcE").textContent="";
+ if($("jn").value.trim().length<2){$("jnE").textContent="Enter your name.";ok=false}
+ if($("jr").value===""||+$("jr").value<0){$("jrE").textContent="Enter a rate (0 or more).";ok=false}
+ var minor=$("ja").value==="minor";
+ if(minor&&!/^[6-9]\d{9}$/.test($("jg").value)){$("jgE").textContent="Guardian's valid mobile number is required.";ok=false}
+ if(!$("jc").checked){$("jcE").textContent="Consent is required to create a profile.";ok=false}
+ if(!ok)return;
+ if(!state.token){needLogin("Sign in first to create your profile");return}
+ var btn=$("joinForm").querySelector("button[type=submit]");busy(btn,true,"Create profile");
+ api("POST","/api/profile",{name:$("jn").value,district:$("jd").value,category:$("jt").value,rate:$("jr").value,minor:minor,guardianPhone:$("jg").value,consent:true}).then(function(r){
+  var o=$("joinOk");o.hidden=false;
+  o.textContent=r.status==="pending_guardian"?"Profile saved. It goes live only after your guardian approves and our team reviews it.":"Profile submitted. It will appear on the site after our team reviews it.";
+ }).catch(function(e){$("jcE").textContent=e.message}).then(function(){busy(btn,false,"Create profile")});
+};
+$("waitForm").onsubmit=function(e){
+ e.preventDefault();
+ api("POST","/api/waitlist",{email:$("we").value}).then(function(){$("weE").textContent="";$("we").value="";toast("You are on the waitlist")}).catch(function(x){$("weE").textContent=x.message});
+};
+$("repForm").onsubmit=function(e){
+ e.preventDefault();
+ api("POST","/api/reports",{type:$("rt").value,details:$("rd").value}).then(function(r){var o=$("repOk");o.hidden=false;o.textContent="Report received. Ticket "+r.ticket+". Our team will review it. For emergencies call 112.";$("rd").value=""}).catch(function(x){toast(x.message)});
+};
+$("heroSearch").onsubmit=function(e){e.preventDefault();state.q=$("q").value;state.km=+$("dist").value;renderTalent();$("talent").scrollIntoView()};
+$("q").oninput=function(){state.q=this.value;renderTalent()};
+
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-cat],[data-sem],[data-reg],[data-book]");if(!el)return;
+ if(el.dataset.cat){state.cat=el.dataset.cat;renderCats();renderTalent()}
+ else if(el.dataset.sem){state.sem=el.dataset.sem;renderSem()}
+ else if(el.dataset.reg){
+  var id=+el.dataset.reg;
+  if(!state.token){needLogin("Sign in to register");return}
+  if(state.reg[id]){api("DELETE","/api/seminars/"+id+"/register").then(function(){delete state.reg[id];renderSem();loadPublic();toast("Registration cancelled")}).catch(function(x){toast(x.message)})}
+  else{api("POST","/api/seminars/"+id+"/register").then(function(r){state.reg[id]=true;state.joinInfo[id]=r;loadPublic();toast("Registered")}).catch(function(x){toast(x.message)})}
+ }
+ else if(el.dataset.book){
+  state.bk=+el.dataset.book;state.hours=2;
+  var t=state.talents.filter(function(x){return x.id===state.bk})[0];
+  $("bookT").textContent="Book "+t.name;$("bForm").hidden=false;$("bDone").hidden=true;
+  $("bd").min=new Date().toISOString().slice(0,10);$("bd").value="";$("bt").checked=false;$("btE").textContent=$("bdE").textContent="";
+  feeCalc();open("bookM");
+ }
+});
+renderCats();renderTalent();renderSem();loginView();loadPublic();loadMe();
+})();
+</script>
+</body>
+</html>

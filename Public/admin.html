@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:20px;background:#FAF7F2;color:#1F2A2E}table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:24px}td,th{padding:8px;border-bottom:1px solid #E7E0D4;text-align:left;font-size:14px}button{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#0B3D3A;color:#fff;cursor:pointer}button.r{background:#B42318}input{min-height:40px;padding:0 12px}h1,h2{color:#0B3D3A}</style></head><body>
+<h1>Admin</h1>
+<form id="f"><input id="k" type="password" placeholder="Admin key" aria-label="Admin key"> <button>Load</button></form><p id="msg"></p><div id="out"></div>
+<script>
+var key="";
+function api(m,u){return fetch(u,{method:m,headers:{"x-admin-key":key}}).then(function(r){if(!r.ok)throw new Error("Wrong key or admin not enabled");return r.json()})}
+function e(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function load(){api("GET","/api/admin/overview").then(function(d){
+ var h='<p>Users: <b>'+d.users+'</b> · Waitlist: <b>'+d.waitlist+'</b></p><h2>Profiles awaiting review</h2><table><tr><th>Name</th><th>Talent</th><th>District</th><th>Rate</th><th>Status</th><th>Phone</th><th></th></tr>';
+ d.pending.forEach(function(t){h+='<tr><td>'+e(t.name)+(t.minor?' (minor)':'')+'</td><td>'+e(t.category)+'</td><td>'+e(t.district)+'</td><td>'+t.rate+'</td><td>'+e(t.status)+'</td><td>'+e(t.phone)+'</td><td><button data-a="approve" data-id="'+t.id+'">Approve</button> <button class="r" data-a="reject" data-id="'+t.id+'">Reject</button></td></tr>'});
+ h+='</table><h2>Safety reports</h2><table><tr><th>Ticket</th><th>Type</th><th>Details</th><th>Status</th><th></th></tr>';
+ d.reports.forEach(function(r){h+='<tr><td>'+e(r.ticket)+'</td><td>'+e(r.type)+'</td><td>'+e(r.details)+'</td><td>'+e(r.status)+'</td><td>'+(r.status==="open"?'<button data-r="'+r.id+'">Resolve</button>':'')+'</td></tr>'});
+ h+='</table><h2>Bookings</h2><table><tr><th>Ref</th><th>Date</th><th>Hours</th><th>Total</th><th>Status</th></tr>';
+ d.bookings.forEach(function(b){h+='<tr><td>'+e(b.ref)+'</td><td>'+e(b.date)+'</td><td>'+b.hours+'</td><td>'+b.total+'</td><td>'+e(b.status)+'</td></tr>'});
+ document.getElementById("out").innerHTML=h+'</table>';document.getElementById("msg").textContent=""}).catch(function(x){document.getElementById("msg").textContent=x.message})}
+document.getElementById("f").onsubmit=function(ev){ev.preventDefault();key=document.getElementById("k").value;load()};
+document.getElementById("out").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.a)api("POST","/api/admin/talents/"+b.dataset.id+"/"+b.dataset.a).then(load);
+ if(b.dataset.r)api("POST","/api/admin/reports/"+b.dataset.r+"/resolve").then(load)};
+</script></body></html>
